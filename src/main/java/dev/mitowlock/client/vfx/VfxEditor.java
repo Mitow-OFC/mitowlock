@@ -5,7 +5,7 @@ import mchorse.bbs_mod.forms.FormCategories;
 import mchorse.bbs_mod.forms.categories.FormCategory;
 import mchorse.bbs_mod.forms.sections.FormSection;
 import mchorse.bbs_mod.l10n.keys.IKey;
-import mchorse.bbs_mod.settings.values.base.BaseValue;
+import mchorse.bbs_mod.ui.framework.UIContext;
 import mchorse.bbs_mod.settings.values.numeric.ValueInt;
 import mchorse.bbs_mod.ui.forms.editors.forms.UIForm;
 import mchorse.bbs_mod.ui.forms.editors.panels.UIFormPanel;
@@ -42,9 +42,20 @@ public final class VfxEditor extends UIForm<VfxForm> {
     }
 
     private static final class Panel extends UIFormPanel<VfxForm>{
+        private final UIButton atCursor;
+        @Override public void render(UIContext context){
+            atCursor.setEnabled(form!=null && VfxClock.editorTick()>=0);
+            super.render(context);
+        }
         Panel(UIForm editor){
             super(editor);
             options.minW(164);
+            atCursor=new UIButton(()->VfxClock.editorTick()<0?"Abra um filme":"Iniciar no cursor",b->{
+                // Recheck on click: the film can close after the last UI frame.
+                int tick=VfxClock.editorTick();
+                if(form!=null && tick>=0 && tick!=form.start.get())form.start.set(tick);
+            });
+            atCursor.setEnabled(false);
             choice("Estilo",()->form.style,Effects::styles);
             choice("VFX",()->form.effect,()->Effects.names(form.style.get()));
             choice("Modo",()->form.mode,()->List.of("Modelo","Jogador","Cenário"));
@@ -58,7 +69,7 @@ public final class VfxEditor extends UIForm<VfxForm> {
                 UIValues.toggle(key("Flash de impacto"),()->form.flash),
                 UI.labelRow(key("Duração (ticks)"), 62, UIValues.trackpad(()->form.duration).limit(1,72000)),
                 UI.labelRow(key("Início (tick)"), 62, UIValues.trackpad(()->form.start).limit(0).integer()),
-                new UIButton(key("Iniciar no cursor"),b->BaseValue.edit(form.start,v->v.set(VfxClock.cursor()))),
+                atCursor,
                 UI.label(key("20 ticks = 1 segundo")),
                 UI.label(key("XYZ e rotação em Geral")));
         }
@@ -74,12 +85,11 @@ public final class VfxEditor extends UIForm<VfxForm> {
                 UIOverlay.addOverlay(getContext(),new UIStringOverlayPanel(key(title),false,items,name->{
                     int index=items.indexOf(name);
                     if(index<0)return;
-                    BaseValue.edit(form,f->{
-                        ValueInt changed=value.get();
-                        changed.set(index);
-                        if(changed==form.style)f.effect.set(0);
-                        if(changed==form.style||changed==form.effect)f.variant.set(0);
-                    });
+                    ValueInt changed=value.get();
+                    if(changed.get()==index)return;
+                    changed.set(index);
+                    if(changed==form.style)form.effect.set(0);
+                    if(changed==form.style||changed==form.effect)form.variant.set(0);
                 }));
             }));
         }

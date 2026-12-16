@@ -1,6 +1,7 @@
 package dev.mitowlock.client.vfx;
 
 import mchorse.bbs_mod.forms.FormArchitect;
+import mchorse.bbs_mod.settings.values.base.BaseValue;
 import mchorse.bbs_mod.data.types.BaseType;
 import mchorse.bbs_mod.data.types.MapType;
 import mchorse.bbs_mod.forms.forms.Form;
@@ -46,6 +47,18 @@ public final class VfxForm extends Form {
         add(power);add(transparency);add(repeat);add(duration);add(active);add(start);add(flash);
         name.set("VFX");
         shaderShadow.set(false);
+    }
+    @Override public void preNotify(BaseValue value,int flag){
+        try {
+            super.preNotify(value,flag);
+        } catch (NullPointerException failure) {
+            // FS 2.7 walks the entire dashboard for undo, including an empty replay panel.
+            // Only that missing snapshot may be skipped. The actual value setter still runs.
+            StackTraceElement[] stack=failure.getStackTrace();
+            if(stack.length==0 || !stack[0].getClassName().equals("mchorse.bbs_mod.ui.film.replays.UIReplaysEditor")
+                || !stack[0].getMethodName().equals("collectUndoData")
+                || failure.getMessage()==null || !failure.getMessage().contains("this.film"))throw failure;
+        }
     }
     static VfxForm palette(IntSupplier cursor){
         var f=new VfxForm();

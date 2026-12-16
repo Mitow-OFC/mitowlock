@@ -2,6 +2,12 @@
 
 [Guia de continuidade](HANDOFF.md) · [Uso e instalação](README.md)
 
+## 0.33.1 — 16/12/2026
+
+- O botão Iniciar no cursor fica desabilitado sem filme e verifica o cursor de novo ao clicar. Selecionar o mesmo valor não dispara outra edição. Removida a notificação dupla de edição.
+- O BBS FS 2.7 tenta consultar os replays de um filme nulo ao salvar o histórico do painel. Quando essa falha específica ocorre, o campo do VFX pode mudar sem gerar uma entrada de desfazer. Outras exceções continuam visíveis.
+- Build e teste isolado da ação do botão com cursor ausente, repetido, em zero e em outro tick. Falta repetir o clique no cliente. O visual permanece igual ao da versão anterior e ainda não foi aprovado.
+
 ## 0.33.0 — 16/12/2026
 
 ### Isagi · Direct Shot

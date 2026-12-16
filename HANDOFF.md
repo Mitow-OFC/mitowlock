@@ -1,6 +1,6 @@
 # Mitow Lock · Guia de continuidade
 
-**Versão 0.33.0 · Revisão de 16/12/2026**<br />
+**Versão 0.33.1 · Revisão de 16/12/2026**<br />
 [Instalação e catálogo](README.md) · [Histórico](CHANGELOG.md) · [Código principal](src/main/java/dev/mitowlock) · [Recursos](src/main/resources/assets/mitowlock)
 
 ## Para quem está assumindo
@@ -13,7 +13,7 @@ O Mitow Lock é um mod visual para Minecraft Forge, pensado para gravações e c
 | Cenário | Gol e placar funcionais na mesma aba | Manter colisões, desempenho e sincronização ao ampliar o cenário |
 | VFX das habilidades | Morph VFX registrado no BBS FS. Isagi Base · Direct Shot | Validar o efeito com a animação da bola do responsável |
 
-**Ponto de retomada.** A primeira habilidade é a única implementada. Aguarde a avaliação do Direct Shot antes de ampliar o catálogo. Confira o [guia de uso](README.md#isagi--direct-shot).
+**Ponto de retomada.** O responsável reprovou a semelhança do Direct Shot com o clipe. A 0.33.1 trata somente a falha de edição. Conferir o clique com e sem filme dentro do BBS. Aguardar orientação antes de gastar mais limite no visual. Confira o [guia de uso](README.md#isagi--direct-shot).
 
 ## Como reproduzir o ambiente
 
@@ -29,7 +29,7 @@ java -version
 .\gradlew.bat build
 ```
 
-Em Linux ou macOS, use `./gradlew build`. O artefato fica em `build/libs/mitowlock-0.33.0.jar`. Substitua a versão anterior na pasta de mods. O servidor Forge também precisa do mod para usar blocos e itens em rede. O comando `.\gradlew.bat runClient` abre o cliente básico em `run/client`. Para testar as integrações, use uma instância separada com o JAR compilado e os mods abaixo.
+Em Linux ou macOS, use `./gradlew build`. O artefato fica em `build/libs/mitowlock-0.33.1.jar`. Substitua a versão anterior na pasta de mods. O servidor Forge também precisa do mod para usar blocos e itens em rede. O comando `.\gradlew.bat runClient` abre o cliente básico em `run/client`. Para testar as integrações, use uma instância separada com o JAR compilado e os mods abaixo.
 
 | Teste | Ambiente usado |
 | --- | --- |

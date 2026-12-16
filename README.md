@@ -1,7 +1,9 @@
 # Mitow Lock
 
 > [!IMPORTANT]
-> **Última atualização · 0.33.0 · 16/12/2026**<br />
+> **Última atualização · 0.33.1 · 16/12/2026**<br />
+> Correção de **Iniciar no cursor** sem filme carregado. O visual do Direct Shot está pendente de revisão.
+>
 > A aba **Mitow Lock** reúne 26 fluxos e a seção **CENÁRIO** com o gol e o placar. O BBS FS 2.7 ganhou o morph **VFX** com **Isagi › Direct Shot** nas variantes Original e Espiral.
 >
 > **Vai assumir o projeto?** Comece pelo [guia de continuidade](HANDOFF.md). Consulte o [histórico de versões](CHANGELOG.md) para ver alterações, testes e pendências.
@@ -77,7 +79,7 @@ No Forge 1.20.1, instale o BBS FS 2.7 com Sinytra Connector e Forgified Fabric A
 3. Para **Modelo**, vincule o morph ao modelo ou a um osso pelas âncoras ou partes do BBS. Em **Jogador**, o efeito segue a raiz do ator vinculado ou do próprio replay. Em **Cenário**, use um replay próprio no ponto do campo. A base é a posição e a direção do replay no início do efeito.
 4. Em **Geral**, ajuste a posição e a rotação XYZ. O eixo de avanço local é +Z. A origem padrão fica nos pés do ator. Use o deslocamento para alinhar o impacto com a bola, que você anima separadamente no BBS.
 5. Ajuste escala, cor, intensidade e transparência. Branco mantém a paleta original. Transparência 0 mantém o efeito visível e 1 o oculta.
-6. A duração padrão é de **30 ticks** (1,5 s). O flash começa no tick 9 e a expansão no 10,5. Para acertar um contato no tick 60, por exemplo, defina o início em 51. Alterar a duração redimensiona o tempo de todas as fases. Ao reutilizar um morph salvo, use **Iniciar no cursor** para reposicioná-lo.
+6. A duração padrão é de **30 ticks** (1,5 s). O flash começa no tick 9 e a expansão no 10,5. Para acertar um contato no tick 60, por exemplo, defina o início em 51. Alterar a duração redimensiona o tempo de todas as fases. Sem filme aberto, o botão mostra **Abra um filme** e preserva o início manual. Ao reutilizar um morph salvo, use **Iniciar no cursor** para reposicioná-lo.
 7. Use a trilha **Ativo** para ligar e desligar o efeito. Uma transição de desligado para ligado dispara uma nova execução. **Loop** repete o ciclo enquanto o morph estiver ativo. A prévia individual do editor repete a animação para facilitar o ajuste.
 
 O efeito é cinematográfico. Não cria a bola, a animação de chute do ator ou física de jogo.
@@ -92,7 +94,7 @@ A gravação usa a mesma trilha de peitoral dos outros atores. Os efeitos usam a
 
 ## Testar as auras
 
-1. Coloque `mitowlock-0.33.0.jar` na pasta `mods` do perfil Forge 1.20.1. Se estiver atualizando, substitua o JAR antigo. Em um servidor Forge, instale o mod também no servidor.
+1. Coloque `mitowlock-0.33.1.jar` na pasta `mods` do perfil Forge 1.20.1. Se estiver atualizando, substitua o JAR antigo. Em um servidor Forge, instale o mod também no servidor.
 2. Abra a aba **Mitow Lock** no Criativo pelo ícone da bola azul e branca. Os peitorais ficam abaixo da faixa azul **FLOWS**. Com comandos habilitados, obtenha o Ace Eater com `/give @s mitowlock:ace_eater_flow`, o Wild Card com `/give @s mitowlock:wild_card_flow`, o Demon Wings com `/give @s mitowlock:demon_wings_flow`, o Contrarian com `/give @s mitowlock:contrarian_flow` e o Snake com `/give @s mitowlock:snake_flow`.
 3. Clique com o botão direito com o item na mão ou coloque-o no slot do peitoral. Sua aura aparece em terceira pessoa e no boneco do inventário. Para desligar a aura, retire o item do slot.
 4. Os fluxos não podem ser colocados em suportes de armaduras. Para recuperar um fluxo colocado em uma versão anterior, clique no peito do suporte com a mão vazia.
@@ -125,7 +127,7 @@ Abra esta pasta como projeto Gradle com um JDK 17 de 64 bits. Para compilar, col
 .\gradlew.bat build
 ```
 
-Para abrir o cliente de desenvolvimento, execute `.\gradlew.bat runClient` separadamente. O cliente de teste usa `run/client` e o build gera `build/libs/mitowlock-0.33.0.jar`.
+Para abrir o cliente de desenvolvimento, execute `.\gradlew.bat runClient` separadamente. O cliente de teste usa `run/client` e o build gera `build/libs/mitowlock-0.33.1.jar`.
 
 ## Ícone da aba
 

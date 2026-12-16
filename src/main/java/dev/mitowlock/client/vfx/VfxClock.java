@@ -13,10 +13,11 @@ import java.util.List;
 
 final class VfxClock {
     record Take(BaseFilmController film,Replay replay,float time,float start){}
-    static int cursor(){
+    static int cursor(){return Math.max(0,editorTick());}
+    static int editorTick(){
         for(Object c:GoalActors.films())if(c instanceof FilmEditorController editor && editor.film!=null)
             return Math.max(0,editor.getTick());
-        return 0;
+        return -1;
     }
     static Take find(IEntity actor,VfxForm form,float delta){
         for(Object c:GoalActors.films()){
