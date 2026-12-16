@@ -1,0 +1,10 @@
+{
+  "vertex": "mitowlock:flow_composite",
+  "fragment": "mitowlock:bbs_mask",
+  "attributes": ["Position"],
+  "samplers": [{"name":"Sampler0"},{"name":"Sampler1"}],
+  "uniforms": [
+    {"name":"Corner","type":"float","count":2,"values":[0,0]},
+    {"name":"Ink","type":"float","count":4,"values":[1,1,1,1]}
+  ]
+}

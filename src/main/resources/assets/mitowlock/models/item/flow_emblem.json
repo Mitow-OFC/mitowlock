@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mitowlock:item/flow_emblem_base",
+    "layer1": "mitowlock:item/flow_emblem_accent",
+    "layer2": "mitowlock:item/flow_emblem_highlight"
+  }
+}
