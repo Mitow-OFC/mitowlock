@@ -1,6 +1,6 @@
 # Mitow Lock · Guia de continuidade
 
-**Versão 0.32.0 · Revisão de 16/12/2026**<br />
+**Versão 0.33.0 · Revisão de 16/12/2026**<br />
 [Instalação e catálogo](README.md) · [Histórico](CHANGELOG.md) · [Código principal](src/main/java/dev/mitowlock) · [Recursos](src/main/resources/assets/mitowlock)
 
 ## Para quem está assumindo
@@ -11,14 +11,16 @@ O Mitow Lock é um mod visual para Minecraft Forge, pensado para gravações e c
 | --- | --- | --- |
 | Fluxos equipáveis | 26 fluxos concluídos e aprovados | Preservar o visual e testar regressões em jogadores e atores |
 | Cenário | Gol e placar funcionais na mesma aba | Manter colisões, desempenho e sincronização ao ampliar o cenário |
-| VFX das habilidades | Planejado. Nenhum morph VFX registrado | Aguardar autorização para começar Isagi Base · Direct Shot |
+| VFX das habilidades | Morph VFX registrado no BBS FS. Isagi Base · Direct Shot | Validar o efeito com a animação da bola do responsável |
 
-**Ponto de retomada.** O responsável pediu uma pausa antes da implementação. A última tarefa sobre o Direct Shot foi analisar a referência. Quando houver autorização, desenvolva a estrutura do morph junto com esse único efeito. Valide o resultado antes de produzir o restante do catálogo.
+**Ponto de retomada.** A primeira habilidade é a única implementada. Aguarde a avaliação do Direct Shot antes de ampliar o catálogo. Confira o [guia de uso](README.md#isagi--direct-shot).
 
 ## Como reproduzir o ambiente
 
 - Minecraft Java 1.20.1, Forge 47.4.28, JDK 17 de 64 bits, Gradle 8.8 pelo wrapper e ForgeGradle 6.0.54. Os números da versão e o identificador `mitowlock` ficam em [gradle.properties](gradle.properties).
 - Clone o repositório privado com uma conta que tenha acesso. Execute os comandos na raiz. Na primeira compilação, o Gradle precisa baixar as dependências.
+
+- Para compilar, coloque o JAR do BBS FS 2.7 para 1.20.1 em `libs/bbs-2.7-1.20.1.jar` ou defina `BBS_FS_JAR` com o caminho absoluto do arquivo. A dependência é `compileOnly`. O JAR distribuído não inclui o BBS e os fluxos e blocos continuam independentes dele.
 
 ```powershell
 git clone https://github.com/Mitow-OFC/mitowlock.git
@@ -27,7 +29,7 @@ java -version
 .\gradlew.bat build
 ```
 
-Em Linux ou macOS, use `./gradlew build`. O artefato fica em `build/libs/mitowlock-0.32.0.jar`. Substitua a versão anterior na pasta de mods. O servidor Forge também precisa do mod para usar blocos e itens em rede. O comando `.\gradlew.bat runClient` abre o cliente básico em `run/client`. Para testar as integrações, use uma instância separada com o JAR compilado e os mods abaixo.
+Em Linux ou macOS, use `./gradlew build`. O artefato fica em `build/libs/mitowlock-0.33.0.jar`. Substitua a versão anterior na pasta de mods. O servidor Forge também precisa do mod para usar blocos e itens em rede. O comando `.\gradlew.bat runClient` abre o cliente básico em `run/client`. Para testar as integrações, use uma instância separada com o JAR compilado e os mods abaixo.
 
 | Teste | Ambiente usado |
 | --- | --- |
@@ -95,15 +97,18 @@ As malhas compiladas já estão no projeto. Para regenerá-las após alterar os 
 node tools/import-goal.cjs models/Gol_Estadio.bbmodel
 node tools/import-score.cjs models/Placar_Estadio.bbmodel
 java tools/ScoreGlyphs.java src/main/resources/assets/mitowlock
+java tools/DirectShotAtlas.java src/main/resources/assets/mitowlock/textures/vfx/direct_shot.png
 ```
 
 Os importadores esperam a estrutura específica desses arquivos. Revise as colisões se mudar dimensões. As ferramentas de Godspeed e Crown Messenger ficam em [tools](tools). Para os demais fluxos, os recursos finais versionados são a base disponível.
 
-## Próxima etapa · Morph VFX
+## Morph VFX · Isagi Base
 
-O objetivo é um **único morph visual no BBS FS**, extensível por efeito. As habilidades são cinematográficas. Não implementar dano, física de chute, regras de futebol ou progressão de estilos. O responsável anima a bola como Model nativo no BBS e controla sua trajetória. Reutilizar o mecanismo nativo de vínculo a partes e ossos depois de verificar como ele funciona no FS 2.7.
+O objetivo é um **único morph visual no BBS FS**, extensível por efeito. As habilidades são cinematográficas. Não implementar dano, física de chute, regras de futebol ou progressão de estilos. O responsável anima a bola como Model nativo no BBS e controla sua trajetória. O modo Modelo aproveita a matriz que o BBS calcula para cada parte e osso.
 
-### Interface e comportamento planejados
+Em `client/vfx`, o registro opcional fica em `VfxBootstrap`, o esquema em `VfxForm` e o painel em `VfxEditor`. O identificador é `mitowlock:vfx`. Acrescente estilos e efeitos ao final das listas de `Effects` para preservar os índices gravados. `DirectShot` gera a pose de cada fragmento em função da fase local. `VfxRenderer` resolve o espaço e `VfxClock` usa o controlador já observado por `GoalActors`. A cópia da paleta grava o início. A serialização de um morph já criado preserva o valor. `VfxBatch` acumula os sprites para uma chamada de desenho após o mundo. `ImpactFlash` usa uma cópia da cena só durante o pulso.
+
+### Interface e comportamento
 
 | Controle | Comportamento esperado |
 | --- | --- |
@@ -118,11 +123,11 @@ O efeito começa no instante em que o morph fica ativo. Calcule a idade a partir
 
 ### Ordem de trabalho acordada
 
-1. Quando o responsável liberar, iniciar **Isagi Base · Direct Shot** junto da estrutura do morph. Não antecipar outros efeitos.
+1. Obter avaliação visual de **Isagi Base · Direct Shot** com o chute e a bola animados pelo responsável.
 2. Validar o editor, as duas variantes, os três modos, a gravação de propriedades, pausa, busca, reinício, loop e a exportação de um filme. Comparar o mesmo quadro no editor e no vídeo renderizado.
 3. Após aprovação, concluir as habilidades comuns dos estilos Base. Só depois passar às versões NEL. Os despertares ficam fora do escopo por enquanto.
 
-A referência `direct_shot.mp4` tem 32,46 s, 2560 × 1440 e cerca de 30 FPS. Solicite o arquivo ao responsável se ele não estiver na máquina. Entre 21,7 e 23 s, a visão lateral mostra a preparação, o flash preto e branco e a expansão ciano. Entre 27,3 e 28,5 s, a visão superior mostra a direção dos fragmentos, as estrelas de quatro pontas e a dissipação. Identifique separadamente a poeira, a bola e a interface. O HUD não faz parte do VFX. Ainda falta decidir como tratar o flash de tela no render do BBS.
+A referência `direct_shot.mp4` tem 32,46 s, 2560 × 1440 e cerca de 30 FPS. Solicite o arquivo ao responsável se ele não estiver na máquina. Entre 21,7 e 23 s, a visão lateral mostra a preparação, o flash preto e branco e a expansão ciano. Entre 27,3 e 28,5 s, a visão superior mostra a direção dos fragmentos, as estrelas de quatro pontas e a dissipação. Identifique separadamente a poeira, a bola e a interface. O HUD não faz parte do VFX. O flash é opcional e usa dois estados de alto contraste.
 
 Há quatro gravações iniciais a 30 FPS. As próximas podem ser gravadas a 60 FPS. Prefira clipes por habilidade com repetições e vários ângulos. Para estilos sem gravação, pesquisar showcases atuais, conferir a versão Base ou NEL e evitar referências desatualizadas da wiki. Não incluir gravações brutas nem vídeos de terceiros neste repositório.
 
@@ -135,4 +140,6 @@ Há quatro gravações iniciais a 30 FPS. As próximas podem ser gravadas a 60 F
 - [ ] Editar dois placares independentes. Conferir 0 - 0, 2 - 13, 999 - 999, cancelamento, persistência ao reabrir o mundo e atualização em outro cliente.
 - [ ] Ao concluir uma versão, atualizar o aviso no README, registrar a entrega em CHANGELOG e revisar este guia. Conferir o commit remoto e entregar o JAR correto.
 
-**O que já foi verificado.** Na 0.32.0, houve testes locais de 470 contatos e de dimensões para um milhão de combinações de valores. No jogo, foram conferidos 0 - 0 e 2 - 13 com shaders, a edição pela lateral, a gravação dos valores pelo servidor integrado e a repetição de um impacto de ator CPM ao voltar ao mesmo quadro. Os testes numéricos usaram ferramentas locais de desenvolvimento e não rodam automaticamente no Gradle. A matriz completa acima é uma lista de regressão. Servidor dedicado, outros pacotes de shaders e a exportação final de um filme com o futuro morph continuam exigindo testes próprios.
+**O que já foi verificado.** Na 0.33.0, o BBS gravou Original e Espiral em um filme de teste com replay do efeito ao lado de um ator CPM, com shaders. A trilha Ativo foi testada com desligamento, reativação e busca. Os testes em [CHANGELOG.md](CHANGELOG.md) distinguem a gravação do mundo da exportação pelo painel do editor.
+
+Na 0.32.0, houve testes locais de 470 contatos e de dimensões para um milhão de combinações de valores. No jogo, foram conferidos 0 - 0 e 2 - 13 com shaders, a edição pela lateral, a gravação dos valores pelo servidor integrado e a repetição de um impacto de ator CPM ao voltar ao mesmo quadro. Os testes numéricos usaram ferramentas locais de desenvolvimento e não rodam automaticamente no Gradle. A matriz completa acima é uma lista de regressão. Servidor dedicado, outros pacotes de shaders e a exportação pelo painel do editor de filmes continuam exigindo testes próprios.

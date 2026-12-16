@@ -29,7 +29,15 @@ minecraft {
     }
 }
 
+// Only the form bridge links against BBS. Never bundle the other mod.
+def bbsApi = file(findProperty('bbsJar') ?: System.getenv('BBS_FS_JAR') ?: 'libs/bbs-2.7-1.20.1.jar')
+tasks.named('compileJava') {
+    doFirst {
+        if (!bbsApi.isFile()) throw new GradleException('BBS FS 2.7 needed to compile. Set BBS_FS_JAR or place bbs-2.7-1.20.1.jar in libs/.')
+    }
+}
 dependencies {
+    compileOnly files(bbsApi)
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 

@@ -116,6 +116,7 @@ public final class FlowAuraRenderer {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) {
             BbsFlows.clearFrame();
+            dev.mitowlock.client.vfx.VfxBatch.clear();
             FlowOutline.endFrame();
             return;
         }
@@ -155,6 +156,7 @@ public final class FlowAuraRenderer {
             if (visible) {
                 FlowComposite.render(minecraft.getMainRenderTarget(), FlowAuraRenderer::finish);
             }
+            dev.mitowlock.client.vfx.VfxBatch.world(pose.last().pose(),event.getCamera().getPosition());
         } finally {
             BbsFlows.clearFrame();
             FlowOutline.endFrame();

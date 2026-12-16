@@ -11,7 +11,8 @@ import java.util.Map;
 
 /** Sample the recorded track, not the client's wall clock. A seek reconstructs
  * the last 1.6 seconds even if no intermediate frames were displayed. */
-final class GoalActors {
+public final class GoalActors {
+    public static Iterable<?> films(){return controllers.keySet();}
     private static final Map<Object,Boolean> controllers=new WeakHashMap<>();
     private static final Map<Object,Track> tracks=new WeakHashMap<>();
     private static Channels channels;

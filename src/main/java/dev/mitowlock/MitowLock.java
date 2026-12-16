@@ -100,6 +100,8 @@ public final class MitowLock {
     public MitowLock() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ScoreEntity.register();
+        modBus.addListener(dev.mitowlock.client.vfx.VfxBootstrap::common);
+        modBus.addListener(dev.mitowlock.client.vfx.VfxBootstrap::client);
         BLOCKS.register(modBus);
         ENTITIES.register(modBus);
         ITEMS.register(modBus);

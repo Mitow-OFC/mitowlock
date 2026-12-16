@@ -1,0 +1,5 @@
+{
+  "vertex":"mitowlock:flow_composite", "fragment":"mitowlock:impact",
+  "attributes":["Position"], "samplers":[{"name":"Sampler0"}],
+  "uniforms":[{"name":"Strength","type":"float","count":1,"values":[1.0]}]
+}

@@ -2,6 +2,21 @@
 
 [Guia de continuidade](HANDOFF.md) · [Uso e instalação](README.md)
 
+## 0.33.0 — 16/12/2026
+
+### Isagi · Direct Shot
+
+- Novo morph visual VFX em Mitow Lock na paleta do BBS FS 2.7. A única habilidade é Direct Shot do Isagi base. Original cria uma expansão de energia e Espiral acrescenta três fitas helicoidais. Há preparação elétrica, flash opcional, estrelas e poeira.
+- Controles de estilo, efeito, variante, modo, escala, cor, intensidade, transparência, ativação, início, duração e loop. Transformações e vínculos usam o BBS.
+- Modelo herda a matriz da parte. Jogador acompanha a raiz do ator. Cenário amostra a posição do replay no começo da ativação. O relógio usa o cursor do filme e as trilhas Ativo e Visível.
+- A compilação requer o JAR do BBS FS como dependência local. A integração continua opcional na instalação do mod.
+
+### Testes e limites
+
+- Build com JDK 17 e Forge 47.4.28. O registro comum e o do cliente também foram exercitados fora do jogo sem o BBS no classpath. O comando `java -cp build/libs/mitowlock-0.33.0.jar tools/CheckShot.java` verificou 135.316 amostras de fase com e sem loop.
+- Em uma instância isolada com BBS FS, Connector, Forgified Fabric API, CPM, Embeddium, Oculus e Complementary Reimagined, foram verificados o registro, a abertura do painel, a cópia do morph, cor, escala, transparência, duração e intensidade, os três modos em replay móvel, pausa, retorno ao quadro, fim do ciclo, loop e reativação por trilha. O exportador de mundo do BBS gravou os dois replays em 1152 × 648 a 60 FPS com o flash. A captura usou um ator CPM e um replay VFX separado. Depois da gravação, foram ajustados os destaques em cores personalizadas e o enquadramento da prévia individual.
+- Ainda falta conferir o encaixe na bola e em ossos de modelos do projeto, a exportação pelo painel do editor, o servidor dedicado e o cliente sem BBS nesta versão. A animação do chute e a trajetória da bola ficam a cargo de quem monta o filme. Nenhuma habilidade de jogo foi adicionada.
+
 ## 0.32.0 — Estado documentado em 16/12/2026
 
 - **Cenário.** O placar editável começa em 0 - 0 e aceita de 0 a 999 por lado. O servidor salva e sincroniza os valores. Os números têm altura uniforme e brilho no estádio. A prévia do editor usa texto nítido. Gol e placar usam nomes estilizados.

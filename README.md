@@ -1,8 +1,8 @@
 # Mitow Lock
 
 > [!IMPORTANT]
-> **Última atualização · 0.32.0 · 16/12/2026**<br />
-> A aba **Mitow Lock** reúne 26 fluxos e a seção **CENÁRIO** com o gol e o placar. O morph VFX ainda está em planejamento. A referência de Direct Shot foi analisada e a implementação aguarda autorização.
+> **Última atualização · 0.33.0 · 16/12/2026**<br />
+> A aba **Mitow Lock** reúne 26 fluxos e a seção **CENÁRIO** com o gol e o placar. O BBS FS 2.7 ganhou o morph **VFX** com **Isagi › Direct Shot** nas variantes Original e Espiral.
 >
 > **Vai assumir o projeto?** Comece pelo [guia de continuidade](HANDOFF.md). Consulte o [histórico de versões](CHANGELOG.md) para ver alterações, testes e pendências.
 
@@ -70,6 +70,18 @@ No Forge 1.20.1, instale o BBS FS 2.7 com Sinytra Connector e Forgified Fabric A
 - Os modelos humanoides usam os ossos da cabeça, tronco, braços e pernas quando estão disponíveis. Modelos personalizados com outras proporções, eixos ou nomes de ossos podem precisar de ajustes.
 - A rede também reage aos atores no tempo do filme. O placar mostra o valor salvo no mundo. A aura do próprio jogador fica oculta em primeira pessoa e os suportes de armadura continuam sem fluxos.
 
+### Isagi · Direct Shot
+
+1. No filme, posicione o cursor no início da preparação. Na biblioteca de morphs, escolha **Mitow Lock › VFX**. O primeiro estilo é **Isagi** e o efeito é **Direct Shot**.
+2. Escolha **Original** para a explosão ciano com estilhaços ou **Espiral** para três fitas em hélice. O flash de alto contraste pode ser desligado em **Flash de impacto**.
+3. Para **Modelo**, vincule o morph ao modelo ou a um osso pelas âncoras ou partes do BBS. Em **Jogador**, o efeito segue a raiz do ator vinculado ou do próprio replay. Em **Cenário**, use um replay próprio no ponto do campo. A base é a posição e a direção do replay no início do efeito.
+4. Em **Geral**, ajuste a posição e a rotação XYZ. O eixo de avanço local é +Z. A origem padrão fica nos pés do ator. Use o deslocamento para alinhar o impacto com a bola, que você anima separadamente no BBS.
+5. Ajuste escala, cor, intensidade e transparência. Branco mantém a paleta original. Transparência 0 mantém o efeito visível e 1 o oculta.
+6. A duração padrão é de **30 ticks** (1,5 s). O flash começa no tick 9 e a expansão no 10,5. Para acertar um contato no tick 60, por exemplo, defina o início em 51. Alterar a duração redimensiona o tempo de todas as fases. Ao reutilizar um morph salvo, use **Iniciar no cursor** para reposicioná-lo.
+7. Use a trilha **Ativo** para ligar e desligar o efeito. Uma transição de desligado para ligado dispara uma nova execução. **Loop** repete o ciclo enquanto o morph estiver ativo. A prévia individual do editor repete a animação para facilitar o ajuste.
+
+O efeito é cinematográfico. Não cria a bola, a animação de chute do ator ou física de jogo.
+
 ## Custom Player Models
 
 O suporte a CPM é opcional. Com o Custom Player Models 0.6.27a para Forge 1.20.1, selecione o modelo do jogador no CPM e equipe o fluxo no peitoral. O contorno usa a geometria do modelo. A posição dos efeitos de rosto e membros acompanha as partes do personagem.
@@ -80,7 +92,7 @@ A gravação usa a mesma trilha de peitoral dos outros atores. Os efeitos usam a
 
 ## Testar as auras
 
-1. Coloque `mitowlock-0.32.0.jar` na pasta `mods` do perfil Forge 1.20.1. Se estiver atualizando, substitua o JAR antigo. Em um servidor Forge, instale o mod também no servidor.
+1. Coloque `mitowlock-0.33.0.jar` na pasta `mods` do perfil Forge 1.20.1. Se estiver atualizando, substitua o JAR antigo. Em um servidor Forge, instale o mod também no servidor.
 2. Abra a aba **Mitow Lock** no Criativo pelo ícone da bola azul e branca. Os peitorais ficam abaixo da faixa azul **FLOWS**. Com comandos habilitados, obtenha o Ace Eater com `/give @s mitowlock:ace_eater_flow`, o Wild Card com `/give @s mitowlock:wild_card_flow`, o Demon Wings com `/give @s mitowlock:demon_wings_flow`, o Contrarian com `/give @s mitowlock:contrarian_flow` e o Snake com `/give @s mitowlock:snake_flow`.
 3. Clique com o botão direito com o item na mão ou coloque-o no slot do peitoral. Sua aura aparece em terceira pessoa e no boneco do inventário. Para desligar a aura, retire o item do slot.
 4. Os fluxos não podem ser colocados em suportes de armaduras. Para recuperar um fluxo colocado em uma versão anterior, clique no peito do suporte com a mão vazia.
@@ -107,13 +119,13 @@ A versão 0.13.3 corrige o deslocamento das dez auras nas versões 0.13.1 e 0.13
 
 ## Desenvolvimento
 
-Abra esta pasta como projeto Gradle com um JDK 17 de 64 bits. Execute no PowerShell.
+Abra esta pasta como projeto Gradle com um JDK 17 de 64 bits. Para compilar, coloque o JAR do BBS FS 2.7 para 1.20.1 em `libs/bbs-2.7-1.20.1.jar` ou defina `BBS_FS_JAR` com o caminho absoluto do arquivo. A dependência é `compileOnly`. O JAR distribuído não inclui o BBS e os fluxos e blocos continuam independentes dele. Execute no PowerShell.
 
 ```powershell
 .\gradlew.bat build
 ```
 
-Para abrir o cliente de desenvolvimento, execute `.\gradlew.bat runClient` separadamente. O cliente de teste usa `run/client` e o build gera `build/libs/mitowlock-0.32.0.jar`.
+Para abrir o cliente de desenvolvimento, execute `.\gradlew.bat runClient` separadamente. O cliente de teste usa `run/client` e o build gera `build/libs/mitowlock-0.33.0.jar`.
 
 ## Ícone da aba
 
